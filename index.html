@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Монополия 2.0 — Инструкция и материалы для обновления игры</title>
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --card-alt: #F2F0E9;
+      --card-green: #EBF3EE;
+      --text: #282A2E;
+      --muted: #5F6368;
+      --accent: #3A6B56;
+      --accent-hover: #2C5242;
+      --terra: #A85C44;
+      --border: #DAD6CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Навигация */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Главный экран */
+    .hero {
+      max-width: 1040px;
+      margin: 36px auto;
+      padding: 40px 28px;
+      background: var(--card-green);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .btn-download {
+      display: inline-block;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Основной контейнер */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    section {
+      margin-top: 44px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-warm {
+      background: var(--card-alt);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .card h3.terra {
+      color: var(--terra);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .example-box {
+      background: var(--card-alt);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-top: 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 15px;
+    }
+
+    /* Таблица кубиков */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      background: var(--card-alt);
+      font-weight: 700;
+    }
+
+    /* Шпаргалка хода */
+    .turn-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .step-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .hero { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">МОНОПОЛИЯ 2.0</a>
+      <nav>
+        <a href="#speed">Ускорение (75 мин)</a>
+        <a href="#auction">Аукцион</a>
+        <a href="#stocks">Биржа акций</a>
+        <a href="#crypto">Криптобиржа</a>
+        <a href="#turn">Памятка хода</a>
+      </nav>
+    </div>
+  </header>
+
+  <div style="padding: 0 20px;">
+    <div class="hero">
+      <div class="badge">Бесплатное дополнение для классической коробки</div>
+      <h1>Монополия 2.0: быстрая, азартная и современная</h1>
+      <p>Обновите обычную «Монополию» без покупки новой игры. Партия длится ровно 75 минут, никто не выбывает до финала, а на смену скучному ожиданию приходят аукционы, фондовая биржа и криптовалюта.</p>
+      <a href="monopoly_2_0_print_kit.pdf" download="monopoly_2_0_print_kit.pdf" class="btn-download">Скачать комплект для печати (PDF, 4 листа А4)</a>
+      <span class="btn-note">В файле: табло бирж, 15 карт «Новости биржи», акции, криптовалюты и карты кредита</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Блок 1: Что нужно распечатать -->
+    <section>
+      <h2>Что понадобится для игры</h2>
+      <div class="card card-warm">
+        <p>Возьмите обычную коробку с «Монополией», телефон с таймером и распечатайте 4 листа из PDF-комплекта (желательно на плотной бумаге 160–200 г/м²):</p>
+        <ul style="margin-top: 10px;">
+          <li><strong>Лист 1:</strong> игровые табло фондовой и криптобиржи + 5 мелких фишек или монеток для отметки курса.</li>
+          <li><strong>Лист 2:</strong> 15 карточек «Новости биржи» (замешиваются в обычные колоды «Шанс» и «Общественная казна»).</li>
+          <li><strong>Лист 3:</strong> 18 карточек акций трёх компаний («ТехноПром», «ЭнергоСбыт», «АгроХолдинг»).</li>
+          <li><strong>Лист 4:</strong> 12 карточек криптовалют (Биткоин и Эфириум) и 6 карточек «Антикризисного кредита».</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Блок 2: Ускорение и Аукцион -->
+    <section id="speed">
+      <h2>Правило № 1. Ускорение партии (ровно 75 минут)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Быстрый старт</h3>
+          <p>В начале игры раздайте всем по <strong>1500 единиц</strong>. Перемешайте все карточки недвижимости и раздайте каждому игроку вслепую по <strong>3 карточки</strong>.</p>
+          <p style="margin-top: 8px;">Игроки сразу выкупают эти участки у Банка по их номинальной цене. Торговля и строительство начинаются с первой минуты!</p>
+        </div>
+
+        <div class="card">
+          <h3>2. Таймер и Антикризисный кредит</h3>
+          <ul>
+            <li><strong>Таймер 75 минут:</strong> по сигналу игроки доигрывают текущий круг до конца и считают общий капитал.</li>
+            <li><strong>Никто не выбывает:</strong> если кончились деньги, игрок берёт в Банке <strong>«Антикризисный кредит» (500 единиц)</strong>. В конце из его капитала вычтут 700 единиц (максимум 2 кредита за игру).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Кто побеждает в финале?</h3>
+        <p>Когда время вышло, сложите 5 показателей: <strong>наличные деньги</strong> + <strong>номинальная цена ваших улиц</strong> (заложенные — за полцены) + <strong>стоимость домов и отелей</strong> + <strong>стоимость акций по текущему курсу</strong> + <strong>стоимость криптовалюты по текущему курсу</strong> (минус 700 за каждый кредит). Побеждает самый богатый!</p>
+      </div>
+    </section>
+
+    <section id="auction">
+      <h2>Правило № 2. Аукцион свободных улиц</h2>
+      <div class="card">
+        <p>Если вы встали на свободную улицу и <strong>отказались покупать её</strong> по полной цене, Банк немедленно выставляет её на открытый аукцион:</p>
+        <ul style="margin-top: 10px;">
+          <li>В торгах участвуют <strong>все игроки</strong> (включая того, кто только что отказался).</li>
+          <li><strong>Стартовая цена</strong> — ровно половина от стоимости улицы (округляем вверх до десятков).</li>
+          <li>Минимальный шаг повышения ставки — <strong>10 единиц</strong>. Улицу забирает предложивший наибольшую цену.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Блок 3: Фондовая биржа -->
+    <section id="stocks">
+      <h2>Правило № 3. Фондовая биржа (акции)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Компании и торговля</h3>
+          <p>На табло представлены 3 компании со стартовой ценой <strong>100 единиц</strong> за акцию (диапазон цены: от 20 до 300):</p>
+          <ul style="margin-top: 8px;">
+            <li><strong>«ТехноПром»</strong> — IT и высокие технологии</li>
+            <li><strong>«ЭнергоСбыт»</strong> — энергетика и ресурсы</li>
+            <li><strong>«АгроХолдинг»</strong> — продукты и логистика</li>
+          </ul>
+          <p style="margin-top: 8px;">Покупать и продавать акции можно <strong>только в начале хода</strong> (до броска кубиков).</p>
+        </div>
+
+        <div class="card">
+          <h3>Влияние карт «Новости биржи»</h3>
+          <p>Когда любой игрок вытягивает из колод «Шанс» или «Казна» карточку «Новости биржи», он зачитывает новость и двигает фишки на табло:</p>
+          <div class="example-box">
+            <strong>Примеры новостей:</strong><br>
+            • «Вышла новая нейросеть!» → ТехноПром <strong>+40</strong><br>
+            • «Авария на ЛЭП» → ЭнергоСбыт <strong>-30</strong><br>
+            • «Рост ключевой ставки» → все акции <strong>-20</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 4: Криптобиржа -->
+    <section id="crypto">
+      <h2>Правило № 4. Криптобиржа (случайный курс)</h2>
+      <div class="card">
+        <p>На табло две монеты: <strong>Биткоин (BTC)</strong> со стартом <strong>200 единиц</strong> и <strong>Эфириум (ETH)</strong> со стартом <strong>100 единиц</strong>. Торговля — только до броска кубиков. <strong>Лимит покупки: не более 2 монет за один ход.</strong></p>
+        <p style="margin-top: 10px;">Каждый раз, когда <strong>Ведущий круга</strong> (первый игрок) проходит клетку «Вперёд», он бросает 2 кубика (1-й для BTC, 2-й для ETH):</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Число на кубике</th>
+              <th>Событие на рынке</th>
+              <th>Изменение курса на табло</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Выпала 1</strong></td>
+              <td>Обвал рынка!</td>
+              <td>Цена делится пополам (округление до десятков)</td>
+            </tr>
+            <tr>
+              <td><strong>Выпала 2</strong></td>
+              <td>Снижение курса</td>
+              <td>Цена падает на <strong>-30 единиц</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Выпало 3 или 4</strong></td>
+              <td>Затишье (флэт)</td>
+              <td>Цена <strong>не меняется</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Выпала 5</strong></td>
+              <td>Уверенный рост</td>
+              <td>Цена растёт на <strong>+40 единиц</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Выпала 6</strong></td>
+              <td>Резкий взлёт!</td>
+              <td>Цена взлетает на <strong>+80 единиц</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Шпаргалка хода -->
+    <section id="turn">
+      <h2>Короткая памятка: порядок вашего хода</h2>
+      <div class="turn-steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h3>Биржа</h3>
+          <p>До броска кубиков купите или продайте акции и криптовалюту по текущему курсу на табло.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h3>Кубики</h3>
+          <p>Бросьте кубики и сделайте ход. Если Ведущий прошёл «Вперёд» — он бросает 2 кубика для курса крипты.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h3>Клетка поля</h3>
+          <p>Купите свободную улицу или проведите аукцион, заплатите ренту или вытяните карту событий.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <h3>Стройка</h3>
+          <p>Постройте дома на своих монополиях, договоритесь об обмене улицами и передайте ход.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Индивидуальный итоговый проект «Монополия 2.0» • МБОУ г. Иркутска Лицей № 3 • 2026 г.
+  </footer>
+
+</body>
+</html>
